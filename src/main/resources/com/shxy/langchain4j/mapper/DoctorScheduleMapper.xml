@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shxy.langchain4j.mapper.DoctorScheduleMapper">
+
+    <resultMap id="BaseResultMap" type="com.shxy.langchain4j.entity.DoctorSchedule">
+            <id property="id" column="id" />
+            <result property="departmentName" column="department_name" />
+            <result property="doctorName" column="doctor_name" />
+            <result property="scheduleTime" column="schedule_time" />
+            <result property="scheduleDate" column="schedule_date" />
+            <result property="bookedCount" column="booked_count" />
+            <result property="remainingCount" column="remaining_count" />
+            <result property="doctorLevel" column="doctor_level" />
+            <result property="hireDate" column="hire_date" />
+            <result property="maxCapacity" column="max_capacity" />
+            <result property="createdAt" column="created_at" />
+            <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,department_name,doctor_name,schedule_time,schedule_date,booked_count,
+        remaining_count,doctor_level,hire_date,max_capacity,created_at,
+        updated_at
+    </sql>
+</mapper>

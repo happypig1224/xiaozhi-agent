@@ -1,0 +1,74 @@
+server:
+  port: 8080
+#本地ollama模型
+langchain4j:
+   #接入第三方模型,集成百炼平台
+  open-ai:
+    chat-model:
+      #model-name: deepseek-chat
+      #model-name: deepseek-reasoner
+      model-name: deepseek-v3
+      #base-url: https://api.deepseek.com
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      #api-key: ${DEEPSEEK-API-KEY}
+      api-key: sk-bf35c6dd165c4fd6bab20e09483012c0
+      log-requests: true
+      log-responses: true
+#  ollama:
+#    chat-model:
+#      model-name: deepseek-r1:1.5b
+#      base-url: http://localhost:11434
+#      log-requests: true
+#      log-responses: true
+  #百炼平台模型
+  community:
+    dashscope:
+      chat-model:
+        model-name: qwen-plus
+        api-key: sk-bf35c6dd165c4fd6bab20e09483012c0
+      embedding-model:
+        api-key: sk-bf35c6dd165c4fd6bab20e09483012c0
+        model-name: text-embedding-v3
+      streaming-chat-model:
+        model-name: qwen-plus
+        api-key: sk-bf35c6dd165c4fd6bab20e09483012c0
+logging:
+  level:
+    root: debug
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/langchain4j_xiaozhi?useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: chat_memory_db
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 知识库配置
+knowledge:
+  base-path: src/main/resources/rag
+  # 监控配置
+  monitor:
+    enabled: true           # 是否启用自动监控
+    interval: 3600000       # 监控间隔（毫秒），默认1小时
+  
+  # 嵌入模型配置
+  embedding:
+    model-name: text-embedding-v3
+    dimensions: 1024
+    
+  # Pinecone配置
+  pinecone:
+    index-name: xiaozhi-index
+    environment: us-west1-gcp
+    
+  # 缓存配置
+  cache:
+    file-version-expire: 86400000    # 文件版本缓存过期时间（毫秒），默认24小时
+    content-hash-expire: 86400000    # 内容哈希缓存过期时间（毫秒），默认24小时
