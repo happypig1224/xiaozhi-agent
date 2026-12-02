@@ -9,6 +9,10 @@
         <i class="fa-solid fa-plus"></i>
         &nbsp;新会话
       </el-button>
+      <el-button class="new-chat-button" style="margin-left: 0; margin-top: 10px;" @click="openAppointments">
+        <i class="fa-solid fa-calendar-check"></i>
+        &nbsp;我的预约
+      </el-button>
     </div>
     <div class="main-content">
       <div class="chat-container">
@@ -54,6 +58,24 @@
         </div>
       </div>
     </div>
+    <el-drawer v-model="appointmentDrawer" title="我的预约记录" size="460px">
+      <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+        <el-input v-model="searchUsername" placeholder="按患者姓名筛选" clearable @keyup.enter="fetchAppointments" />
+        <el-button type="primary" @click="fetchAppointments" :loading="loadingAppointments">查询</el-button>
+      </div>
+      <el-table :data="appointments" v-loading="loadingAppointments" empty-text="暂无预约记录" size="small">
+        <el-table-column prop="username" label="姓名" width="80" />
+        <el-table-column prop="department" label="科室" width="90" />
+        <el-table-column prop="doctorName" label="医生" width="80" />
+        <el-table-column prop="date" label="日期" width="95" />
+        <el-table-column prop="time" label="时段" width="60" />
+        <el-table-column label="操作" width="70">
+          <template #default="{ row }">
+            <el-button type="danger" link size="small" @click="handleCancelAppointment(row.id)">取消</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+    </el-drawer>
   </div>
 </template>
 
@@ -179,6 +201,38 @@ const newChat = () => {
   console.log('开始新会话')
   localStorage.removeItem('user_uuid')
   window.location.reload()
+}
+
+const appointmentDrawer = ref(false)
+const appointments = ref([])
+const loadingAppointments = ref(false)
+const searchUsername = ref('')
+
+const openAppointments = () => {
+  appointmentDrawer.value = true
+  fetchAppointments()
+}
+
+const fetchAppointments = async () => {
+  loadingAppointments.value = true
+  try {
+    const params = searchUsername.value.trim() ? { username: searchUsername.value.trim() } : {}
+    const res = await axios.get('/api/xiaozhi/appointments', { params })
+    appointments.value = res.data || []
+  } catch (e) {
+    console.error('获取预约列表失败', e)
+  } finally {
+    loadingAppointments.value = false
+  }
+}
+
+const handleCancelAppointment = async (id) => {
+  try {
+    await axios.delete(`/api/xiaozhi/appointments/${id}`)
+    await fetchAppointments()
+  } catch (e) {
+    console.error('取消预约失败', e)
+  }
 }
 
 </script>
